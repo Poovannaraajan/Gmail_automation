@@ -78,12 +78,20 @@ flowchart TD
 ## 🚀 Setup & Execution
 
 ### 1. Environment Variables
-Create a `.env` file in the root directory:
-```env
-GROQ_API_KEY=your_groq_api_key
-INTERNSHIP_FOLDER=Internships
+Copy the `.env.example` file to `.env` and fill in your credentials:
+```bash
+cp .env.example .env
 ```
-*(Ensure `token.json` and `credentials.json` for Google Cloud are present for the Gmail API).*
+Or create a `.env` file manually in the root directory:
+```env
+GOOGLE_CLIENT_ID=your_google_client_id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+GOOGLE_REDIRECT_URI=http://localhost:3000/oauth2callback
+
+GROQ_API_KEY=your_groq_api_key
+INTERNSHIP_FOLDER=./Internships
+```
+*(On first run, the Gmail OAuth flow will prompt you to authorize and will generate `token.json`).*
 
 ### 2. Running the Backend Extractors
 ```bash

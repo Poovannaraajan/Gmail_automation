@@ -1,0 +1,88 @@
+# CI/CD Guide
+
+This repository uses GitHub Actions for continuous integration, deployment, and scheduled data extraction.
+
+## Workflows Overview
+
+| Workflow | File | Triggers | Purpose |
+| --- | --- | --- | --- |
+| **CI** | `.github/workflows/ci.yml` | `push` / `pull_request` to `main`, manual | Backend syntax & `node --test` across Node `20.x` & `22.x`, frontend `oxlint` & `vite build` across `20.x` & `22.x`, and `npm audit --audit-level=high`. |
+| **Deploy Frontend** | `.github/workflows/deploy-frontend.yml` | `push` to `main` (`frontend/**`), manual | Builds `frontend/` and deploys to GitHub Pages and/or AWS S3. |
+| **Deploy Backend to AWS EC2** | `.github/workflows/deploy-ec2.yml` | `push` to `main` (`src/**`, `package*.json`), manual | SSHs into EC2, fast-forward pulls `main`, runs `npm ci --omit=dev`, and runs `npm run check`. |
+| **Scheduled Internship Pipeline** | `.github/workflows/scheduled-pipeline.yml` | Every 6 hours (`0 */6 * * *`), manual | Runs `src/index.js` and `src/bi/extractBiData.js`, caches state (`processed_emails.json`, `unprocessed_emails.json`, `Internships/`), and commits updated `frontend/public/bi_data.json`. |
+
+---
+
+## GitHub Variables & Secrets
+
+Configure these under **GitHub Repository → Settings → Secrets and variables → Actions**.
+
+### 1. Frontend Deployment (`deploy-frontend.yml`)
+
+#### Option A: GitHub Pages
+1. In **Settings → Pages**, set **Source** to **GitHub Actions**.
+2. Add **Repository Variable**:
+   - `ENABLE_GITHUB_PAGES` = `true`
+3. On deploy, the workflow sets `VITE_BASE_PATH=/<repo-name>/` so `App.jsx` fetches `${import.meta.env.BASE_URL}bi_data.json` cleanly under subpaths.
+
+#### Option B: AWS S3 Static Hosting
+Add **Repository Variables**:
+- `AWS_S3_BUCKET` = `<your-s3-bucket-name>`
+- `AWS_REGION` = `ap-south-1` (optional; defaults to `ap-south-1`)
+
+Add **Repository Secrets**:
+- `AWS_ACCESS_KEY_ID`
+- `AWS_SECRET_ACCESS_KEY`
+
+> **Vercel / Netlify alternative:** If you prefer Vercel or Netlify, connect the GitHub repository in their dashboard with Root Directory set to `frontend`, Build Command `npm run build`, and Output Directory `dist` (no `VITE_BASE_PATH` needed).
+
+---
+
+### 2. Backend Deployment to AWS EC2 (`deploy-ec2.yml`)
+
+Add **Repository Variables**:
+- `EC2_DEPLOY_ENABLED` = `true`
+- `EC2_APP_DIR` = `~/Gmail_automation` (optional; path to cloned repo on EC2)
+- `EC2_PORT` = `22` (optional)
+
+Add **Repository Secrets**:
+- `EC2_HOST` — EC2 public IP or hostname
+- `EC2_USER` — SSH username (e.g., `ubuntu` or `ec2-user`)
+- `EC2_SSH_KEY` — Private SSH key contents (`.pem`)
+
+Ensure `.env` and `token.json` already exist on the EC2 instance inside `EC2_APP_DIR`, along with your EC2 cron entries for `node src/index.js` and `node src/bi/extractBiData.js`.
+
+---
+
+### 3. Scheduled Pipeline in GitHub Actions (`scheduled-pipeline.yml`)
+
+Add **Repository Variable**:
+- `SCHEDULED_PIPELINE_ENABLED` = `true`
+
+Add **Repository Secrets**:
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET`
+- `GOOGLE_REDIRECT_URI`
+- `GROQ_API_KEY`
+- `GMAIL_TOKEN_JSON` — Full JSON contents of your local `token.json`
+
+> [!IMPORTANT]
+> **Google OAuth Refresh Token Expiry:** If your Google Cloud OAuth Consent Screen is in **Testing** status, refresh tokens expire after **7 days**. Publish the app to **Production** (or re-authorize and update `GMAIL_TOKEN_JSON` periodically) for long-running headless schedules.
+
+> [!NOTE]
+> Commits pushed by `GITHUB_TOKEN` do not automatically trigger other workflows (`deploy-frontend.yml` for GitHub Pages). If you host on S3 and set `AWS_S3_BUCKET`, the scheduled workflow uploads `bi_data.json` directly to S3. If you host on GitHub Pages, either trigger `Deploy Frontend` manually or replace `GITHUB_TOKEN` checkout with a Personal Access Token / GitHub App token.
+
+---
+
+## Local Verification Commands
+
+```bash
+# Backend checks & tests
+npm run check
+npm test
+
+# Frontend lint & build
+cd frontend
+npm run lint
+npm run build
+```

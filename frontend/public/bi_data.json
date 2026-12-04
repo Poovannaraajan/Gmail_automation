@@ -156,5 +156,250 @@
     "company_name": "Prodapt",
     "role": "Forward Deployed Engineer",
     "skills": []
+  },
+  "1a13541da57a31b5_GTE_BTech_AI__Software_Engineer_.pdf": {
+    "company_name": "Societe Generale",
+    "role": "Software Engineer",
+    "skills": [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Data Engineering",
+      "Natural Language Processing",
+      "Generative AI",
+      "Forecasting",
+      "Anomaly Detection",
+      "Ticket Classification",
+      "Knowledge Retrieval",
+      "Alert Correlation",
+      "Root‑cause Assistance",
+      "Demand Forecasting",
+      "Secure Development",
+      "Data Privacy",
+      "Access Control",
+      "Responsible AI",
+      "Agile",
+      "DevOps"
+    ]
+  },
+  "1a1392b666cb5d09_Tech_Campus_JD__2_.pdf": {
+    "company_name": "Niyo Solutions Inc.",
+    "role": "SDE1-NodeJSDeveloper",
+    "skills": [
+      "MEAN/MERN stack",
+      "Memcache",
+      "Redis",
+      "Kafka",
+      "RabbitMQ",
+      "high‑volume low‑latency application development",
+      "agile development",
+      "continuous integration",
+      "AWS cloud",
+      "Docker",
+      "self‑starter",
+      "hustler",
+      "desire to achieve greatness",
+      "MongoDB"
+    ]
+  },
+  "1a18b97a6b467537_Intern_-_CVML.pdf": {
+    "company_name": "NRT",
+    "role": null,
+    "skills": [
+      "Structure from Motion (SfM)",
+      "Object Detection",
+      "Object Tracking",
+      "State Estimation",
+      "ROS Framework",
+      "Monocular Camera",
+      "Stereo Camera",
+      "LiDAR",
+      "Radar",
+      "IMU",
+      "Python",
+      "C++14/17",
+      "PyTorch",
+      "TensorFlow",
+      "JAX",
+      "OpenCV",
+      "Nvidia Jetson Device (TensorRT)",
+      "ONNX",
+      "ncnn",
+      "CUDA",
+      "NLP",
+      "Large-language models",
+      "Vision-language models",
+      "Foundation models",
+      "Machine Learning",
+      "Computer Vision"
+    ]
+  },
+  "1a18b97a6b467537_Intern_-_FPGA.pdf": {
+    "company_name": "NRT",
+    "role": "Embedded Software Development",
+    "skills": [
+      "C",
+      "C++",
+      "Python",
+      "TCL",
+      "Embedded systems development",
+      "Real-time operating systems (RTOS)",
+      "Linux environments",
+      "AMD Vitis Unified Software Platform (Vitis IDE, Vitis EDK)",
+      "DDR interface",
+      "UART",
+      "SPI",
+      "I2C",
+      "CAN",
+      "AXI",
+      "Ethernet",
+      "C99",
+      "C++14",
+      "Qualcomm SoC",
+      "Nvidia SoC",
+      "Device tree modification",
+      "Linux kernel 4.x/5.x",
+      "U-boot",
+      "Linux device drivers",
+      "Middleware",
+      "Multimedia",
+      "Camera",
+      "GStreamer",
+      "Secure coding",
+      "Secure SDLC",
+      "Git"
+    ]
+  },
+  "Amazon_JD.txt": {
+    "company_name": "Amazon",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "Citi_JD.txt": {
+    "company_name": "Citi",
+    "role": "N/A",
+    "skills": []
+  },
+  "Deloitte_India_JD.txt": {
+    "company_name": "Deloitte India",
+    "role": "Intern + FTE – Technology & Transformation – EAD – OIDS",
+    "skills": []
+  },
+  "Ecolab_JD.txt": {
+    "company_name": "Ecolab",
+    "role": "N/A",
+    "skills": []
+  },
+  "EY_India_JD.txt": {
+    "company_name": "EY India",
+    "role": "Associate Consultant (Paid Intern + FTE)",
+    "skills": [
+      "Business Consulting",
+      "Analytics",
+      "Gen AI",
+      "Digital Risk",
+      "Cybersecurity"
+    ]
+  },
+  "Forke_JD.txt": {
+    "company_name": "Forke",
+    "role": "Student Intern (Frontend, Backend, AI/ML, Motion Design, Social Media)",
+    "skills": [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Go",
+      "Node.js",
+      "Python",
+      "PostgreSQL",
+      "JWT",
+      "OAuth",
+      "LLM API usage",
+      "Prompt engineering",
+      "After Effects",
+      "Premiere Pro",
+      "Social media content creation",
+      "Copywriting"
+    ]
+  },
+  "Hitwicket_JD.txt": {
+    "company_name": "Hitwicket",
+    "role": "N/A",
+    "skills": []
+  },
+  "Honeywell_Technologies_JD.txt": {
+    "company_name": "Honeywell Technologies",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "ION_JD.txt": {
+    "company_name": "ION",
+    "role": "N/A",
+    "skills": []
+  },
+  "ITC_Infotech_JD.txt": {
+    "company_name": "ITC Infotech",
+    "role": "N/A",
+    "skills": []
+  },
+  "JIOSTAR_JD.txt": {
+    "company_name": "JIOSTAR",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "NeoStats_JD.txt": {
+    "company_name": "NeoStats",
+    "role": "Dream Internship",
+    "skills": []
+  },
+  "NewSpace_Research_and_Technologies_JD.txt": {
+    "company_name": "NewSpace Research and Technologies",
+    "role": "Computer Vision & Machine Learning Intern / FPGA Intern",
+    "skills": [
+      "Computer Vision",
+      "Machine Learning",
+      "FPGA"
+    ]
+  },
+  "Niyo_Solutions_Pvt._Ltd._JD.txt": {
+    "company_name": "Niyo Solutions Pvt. Ltd.",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "RFPIO_India_Pvt._Ltd__DBA_Responsive__JD.txt": {
+    "company_name": "RFPIO India Pvt. Ltd (DBA Responsive)",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "Royal_Enfield_JD.txt": {
+    "company_name": "Royal Enfield",
+    "role": "Dream Placement / Internship - 2027 Batch",
+    "skills": []
+  },
+  "Sanofi_Healthcare_India_Private_Ltd._JD.txt": {
+    "company_name": "Sanofi Healthcare India Private Ltd.",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "Societe_Generale_Global_solution_Centre_JD.txt": {
+    "company_name": "Societe Generale Global solution Centre",
+    "role": "Software Engineer (Intern + Full Time)",
+    "skills": []
+  },
+  "Tech_Mahindra_JD.txt": {
+    "company_name": "Tech Mahindra",
+    "role": "Digital Catalyst (AI Engineer)",
+    "skills": [
+      "AI",
+      "Machine Learning",
+      "Data Science",
+      "Applied Mathematics",
+      "Computer Science"
+    ]
+  },
+  "ZS_Associates_JD.txt": {
+    "company_name": "ZS Associates",
+    "role": "AI Engineer",
+    "skills": []
   }
 }

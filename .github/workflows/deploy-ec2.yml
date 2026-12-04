@@ -1,0 +1,62 @@
+name: Deploy Backend to AWS EC2
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/deploy-ec2.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-ec2
+  cancel-in-progress: false
+
+jobs:
+  deploy-ec2:
+    name: Deploy Backend via SSH
+    if: github.event_name == 'workflow_dispatch' || vars.EC2_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate required secrets
+        run: |
+          if [ -z "${{ secrets.EC2_HOST }}" ] || [ -z "${{ secrets.EC2_USER }}" ] || [ -z "${{ secrets.EC2_SSH_KEY }}" ]; then
+            echo "Missing EC2_HOST, EC2_USER, or EC2_SSH_KEY secret."
+            exit 1
+          fi
+
+      - name: Configure SSH key
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/ec2_deploy_key
+          chmod 600 ~/.ssh/ec2_deploy_key
+
+      - name: Deploy latest main to EC2
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+          EC2_PORT: ${{ vars.EC2_PORT || '22' }}
+          EC2_APP_DIR: ${{ vars.EC2_APP_DIR || '~/Gmail_automation' }}
+        run: |
+          ssh -i ~/.ssh/ec2_deploy_key \
+            -p "$EC2_PORT" \
+            -o StrictHostKeyChecking=accept-new \
+            "$EC2_USER@$EC2_HOST" bash -s -- "$EC2_APP_DIR" <<'EOF'
+          set -euo pipefail
+          APP_DIR="${1/#\~/$HOME}"
+          cd "$APP_DIR"
+          git fetch origin main
+          git checkout main
+          git pull --ff-only origin main
+          npm ci --omit=dev
+          npm run check
+          echo "EC2 backend updated to commit $(git rev-parse --short HEAD)"
+          EOF
+
+      - name: Clean up SSH key
+        if: always()
+        run: rm -f ~/.ssh/ec2_deploy_key

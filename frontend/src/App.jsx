@@ -15,7 +15,7 @@ function App() {
     setIsRefreshing(true);
     setError(null);
     try {
-      const response = await fetch('/bi_data.json?t=' + new Date().getTime());
+      const response = await fetch(`${import.meta.env.BASE_URL}bi_data.json?t=${Date.now()}`);
       if (!response.ok) throw new Error('Network response was not ok');
       const data = await response.json();
       setBiData(data);

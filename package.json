@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/index.js",
+    "extract": "node src/bi/extractBiData.js",
+    "check": "node scripts/syntax-check.js",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",

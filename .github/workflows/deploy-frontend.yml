@@ -1,0 +1,129 @@
+name: Deploy Frontend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/deploy-frontend.yml'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Deployment target
+        required: true
+        default: github-pages
+        type: choice
+        options:
+          - github-pages
+          - s3
+          - both
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: deploy-frontend-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-github-pages:
+    name: Build for GitHub Pages
+    if: >-
+      (github.event_name == 'workflow_dispatch' && (inputs.target == 'github-pages' || inputs.target == 'both')) ||
+      (github.event_name == 'push' && vars.ENABLE_GITHUB_PAGES == 'true')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint frontend
+        run: npm run lint
+
+      - name: Build frontend for GitHub Pages
+        env:
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+        run: npm run build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+  deploy-github-pages:
+    name: Deploy to GitHub Pages
+    needs: build-github-pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  deploy-s3:
+    name: Deploy to AWS S3
+    if: >-
+      (github.event_name == 'workflow_dispatch' && (inputs.target == 's3' || inputs.target == 'both')) ||
+      (github.event_name == 'push' && vars.AWS_S3_BUCKET != '')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint frontend
+        run: npm run lint
+
+      - name: Build frontend
+        env:
+          VITE_BASE_PATH: /
+        run: npm run build
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ vars.AWS_REGION || 'ap-south-1' }}
+
+      - name: Sync dist to S3 bucket
+        run: |
+          aws s3 sync dist/ "s3://${{ vars.AWS_S3_BUCKET }}/" --delete --cache-control "public,max-age=31536000,immutable" --exclude "index.html" --exclude "bi_data.json"
+          aws s3 cp dist/index.html "s3://${{ vars.AWS_S3_BUCKET }}/index.html" --cache-control "no-cache,no-store,must-revalidate"
+          if [ -f dist/bi_data.json ]; then
+            aws s3 cp dist/bi_data.json "s3://${{ vars.AWS_S3_BUCKET }}/bi_data.json" --cache-control "no-cache,must-revalidate"
+          fi
