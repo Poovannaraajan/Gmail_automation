@@ -620,5 +620,20 @@
       "SQL",
       "Python"
     ]
+  },
+  "Airtel_JD.txt": {
+    "company_name": "Airtel",
+    "role": "N/A",
+    "skills": []
+  },
+  "Airtel_SYNC_JD.txt": {
+    "company_name": "Airtel SYNC",
+    "role": "N/A",
+    "skills": []
+  },
+  "Ashiana_Housing_Limited_JD.txt": {
+    "company_name": "Ashiana Housing Limited",
+    "role": "N/A",
+    "skills": []
   }
 }
