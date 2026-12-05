@@ -33,7 +33,26 @@ jobs:
       - name: Install backend dependencies
         run: npm ci --omit=dev
 
-      - name: Restore pipeline cache (state & downloaded JDs)
+      - name: Configure AWS credentials (when S3 storage is enabled)
+        if: vars.AWS_DATA_S3_BUCKET != '' || vars.AWS_S3_BUCKET != ''
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ vars.AWS_REGION || 'ap-south-1' }}
+
+      - name: Restore Internships & state from S3
+        if: vars.AWS_DATA_S3_BUCKET != '' || vars.AWS_S3_BUCKET != ''
+        env:
+          DATA_BUCKET: ${{ vars.AWS_DATA_S3_BUCKET || vars.AWS_S3_BUCKET }}
+        run: |
+          mkdir -p Internships
+          aws s3 sync "s3://${DATA_BUCKET}/Internships/" ./Internships/ || true
+          aws s3 cp "s3://${DATA_BUCKET}/state/processed_emails.json" ./processed_emails.json 2>/dev/null || echo "No processed_emails.json in S3 yet."
+          aws s3 cp "s3://${DATA_BUCKET}/state/unprocessed_emails.json" ./unprocessed_emails.json 2>/dev/null || echo "No unprocessed_emails.json in S3 yet."
+
+      - name: Restore pipeline cache (fallback when S3 is not configured)
+        if: vars.AWS_DATA_S3_BUCKET == '' && vars.AWS_S3_BUCKET == ''
         uses: actions/cache@v4
         with:
           path: |
@@ -84,6 +103,31 @@ jobs:
         if: always()
         run: rm -f token.json
 
+      - name: Upload Internships, state, and bi_data.json to S3
+        if: vars.AWS_DATA_S3_BUCKET != '' || vars.AWS_S3_BUCKET != ''
+        env:
+          DATA_BUCKET: ${{ vars.AWS_DATA_S3_BUCKET || vars.AWS_S3_BUCKET }}
+        run: |
+          if [ -d ./Internships ]; then
+            aws s3 sync ./Internships/ "s3://${DATA_BUCKET}/Internships/"
+          fi
+          if [ -f ./processed_emails.json ]; then
+            aws s3 cp ./processed_emails.json "s3://${DATA_BUCKET}/state/processed_emails.json" --content-type "application/json"
+          fi
+          if [ -f ./unprocessed_emails.json ]; then
+            aws s3 cp ./unprocessed_emails.json "s3://${DATA_BUCKET}/state/unprocessed_emails.json" --content-type "application/json"
+          fi
+          if [ -f ./frontend/public/bi_data.json ]; then
+            aws s3 cp ./frontend/public/bi_data.json "s3://${DATA_BUCKET}/bi_data.json" --cache-control "no-cache,must-revalidate" --content-type "application/json"
+          fi
+
+      - name: Also upload bi_data.json to frontend S3 bucket (if separate)
+        if: vars.AWS_S3_BUCKET != '' && vars.AWS_DATA_S3_BUCKET != '' && vars.AWS_S3_BUCKET != vars.AWS_DATA_S3_BUCKET
+        run: |
+          if [ -f ./frontend/public/bi_data.json ]; then
+            aws s3 cp ./frontend/public/bi_data.json "s3://${{ vars.AWS_S3_BUCKET }}/bi_data.json" --cache-control "no-cache,must-revalidate" --content-type "application/json"
+          fi
+
       - name: Commit updated bi_data.json if changed
         run: |
           if [ -n "$(git status --porcelain frontend/public/bi_data.json)" ]; then
@@ -96,16 +140,3 @@ jobs:
           else
             echo "No changes in frontend/public/bi_data.json."
           fi
-
-      - name: Sync updated bi_data.json to S3 (optional)
-        if: vars.AWS_S3_BUCKET != ''
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ vars.AWS_REGION || 'ap-south-1' }}
-
-      - name: Upload bi_data.json to S3
-        if: vars.AWS_S3_BUCKET != ''
-        run: |
-          aws s3 cp frontend/public/bi_data.json "s3://${{ vars.AWS_S3_BUCKET }}/bi_data.json" --cache-control "no-cache,must-revalidate"

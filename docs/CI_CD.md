@@ -9,7 +9,7 @@ This repository uses GitHub Actions for continuous integration, deployment, and 
 | **CI** | `.github/workflows/ci.yml` | `push` / `pull_request` to `main`, manual | Backend syntax & `node --test` across Node `20.x` & `22.x`, frontend `oxlint` & `vite build` across `20.x` & `22.x`, and `npm audit --audit-level=high`. |
 | **Deploy Frontend** | `.github/workflows/deploy-frontend.yml` | `push` to `main` (`frontend/**`), manual | Builds `frontend/` and deploys to GitHub Pages and/or AWS S3. |
 | **Deploy Backend to AWS EC2** | `.github/workflows/deploy-ec2.yml` | `push` to `main` (`src/**`, `package*.json`), manual | SSHs into EC2, fast-forward pulls `main`, runs `npm ci --omit=dev`, and runs `npm run check`. |
-| **Scheduled Internship Pipeline** | `.github/workflows/scheduled-pipeline.yml` | Every 6 hours (`0 */6 * * *`), manual | Runs `src/index.js` and `src/bi/extractBiData.js`, caches state (`processed_emails.json`, `unprocessed_emails.json`, `Internships/`), and commits updated `frontend/public/bi_data.json`. |
+| **Scheduled Internship Pipeline** | `.github/workflows/scheduled-pipeline.yml` | Every 6 hours (`0 */6 * * *`), manual | Runs `src/index.js` and `src/bi/extractBiData.js`, syncs `Internships/`, state JSONs, and `bi_data.json` to S3 (or falls back to Actions cache), and commits updated `frontend/public/bi_data.json`. |
 
 ---
 
@@ -54,7 +54,7 @@ Ensure `.env` and `token.json` already exist on the EC2 instance inside `EC2_APP
 
 ---
 
-### 3. Scheduled Pipeline in GitHub Actions (`scheduled-pipeline.yml`)
+### 3. Scheduled Pipeline & S3 Data Storage (`scheduled-pipeline.yml`)
 
 Add **Repository Variable**:
 - `SCHEDULED_PIPELINE_ENABLED` = `true`
@@ -66,11 +66,26 @@ Add **Repository Secrets**:
 - `GROQ_API_KEY`
 - `GMAIL_TOKEN_JSON` — Full JSON contents of your local `token.json`
 
+#### Storing `Internships/`, state files, and `bi_data.json` in AWS S3
+To permanently store downloaded PDFs/DOCXs (`Internships/`), email state (`processed_emails.json`, `unprocessed_emails.json`), and `bi_data.json` in an S3 bucket:
+
+1. Add **Repository Variables**:
+   - `AWS_DATA_S3_BUCKET` = `<your-s3-bucket-name>` *(use `AWS_DATA_S3_BUCKET` instead of `AWS_S3_BUCKET` if your frontend stays on GitHub Pages and S3 is only for storage)*
+   - `AWS_REGION` = `ap-south-1` *(optional; defaults to `ap-south-1`)*
+2. Add **Repository Secrets**:
+   - `AWS_ACCESS_KEY_ID`
+   - `AWS_SECRET_ACCESS_KEY`
+
+The workflow restores `s3://<bucket>/Internships/` and `s3://<bucket>/state/` before running, then uploads:
+- `s3://<bucket>/Internships/` (all downloaded PDFs/DOCXs/TXTs)
+- `s3://<bucket>/state/processed_emails.json` & `unprocessed_emails.json`
+- `s3://<bucket>/bi_data.json`
+
 > [!IMPORTANT]
 > **Google OAuth Refresh Token Expiry:** If your Google Cloud OAuth Consent Screen is in **Testing** status, refresh tokens expire after **7 days**. Publish the app to **Production** (or re-authorize and update `GMAIL_TOKEN_JSON` periodically) for long-running headless schedules.
 
 > [!NOTE]
-> Commits pushed by `GITHUB_TOKEN` do not automatically trigger other workflows (`deploy-frontend.yml` for GitHub Pages). If you host on S3 and set `AWS_S3_BUCKET`, the scheduled workflow uploads `bi_data.json` directly to S3. If you host on GitHub Pages, either trigger `Deploy Frontend` manually or replace `GITHUB_TOKEN` checkout with a Personal Access Token / GitHub App token.
+> Commits pushed by `GITHUB_TOKEN` do not automatically trigger other workflows (`deploy-frontend.yml` for GitHub Pages). If you host on GitHub Pages, either trigger `Deploy Frontend` manually or replace `GITHUB_TOKEN` checkout with a Personal Access Token / GitHub App token.
 
 ---
 

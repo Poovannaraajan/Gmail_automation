@@ -122,8 +122,8 @@ jobs:
 
       - name: Sync dist to S3 bucket
         run: |
-          aws s3 sync dist/ "s3://${{ vars.AWS_S3_BUCKET }}/" --delete --cache-control "public,max-age=31536000,immutable" --exclude "index.html" --exclude "bi_data.json"
+          aws s3 sync dist/ "s3://${{ vars.AWS_S3_BUCKET }}/" --delete --cache-control "public,max-age=31536000,immutable" --exclude "index.html" --exclude "bi_data.json" --exclude "Internships/*" --exclude "state/*"
           aws s3 cp dist/index.html "s3://${{ vars.AWS_S3_BUCKET }}/index.html" --cache-control "no-cache,no-store,must-revalidate"
           if [ -f dist/bi_data.json ]; then
-            aws s3 cp dist/bi_data.json "s3://${{ vars.AWS_S3_BUCKET }}/bi_data.json" --cache-control "no-cache,must-revalidate"
+            aws s3 cp dist/bi_data.json "s3://${{ vars.AWS_S3_BUCKET }}/bi_data.json" --cache-control "no-cache,must-revalidate" --content-type "application/json"
           fi
