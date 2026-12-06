@@ -1,0 +1,123 @@
+name: Scheduled BI Extraction
+
+on:
+  schedule:
+    # Runs once every 24 hours at 00:15 UTC (15 minutes after the 00:00 UTC email fetch)
+    - cron: '15 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: scheduled-bi-extraction
+  cancel-in-progress: false
+
+jobs:
+  extract-bi:
+    name: Extract BI Data & Update Dashboard
+    if: github.event_name == 'workflow_dispatch' || vars.SCHEDULED_PIPELINE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit_bi.outputs.changed }}
+      commit_sha: ${{ steps.commit_bi.outputs.commit_sha }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install backend dependencies
+        run: npm ci --omit=dev
+
+      - name: Configure AWS credentials (when S3 storage is enabled)
+        if: vars.AWS_DATA_S3_BUCKET != '' || vars.AWS_S3_BUCKET != ''
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ vars.AWS_REGION || 'ap-south-1' }}
+
+      - name: Download only unextracted Internships files from S3
+        if: vars.AWS_DATA_S3_BUCKET != '' || vars.AWS_S3_BUCKET != ''
+        env:
+          DATA_BUCKET: ${{ vars.AWS_DATA_S3_BUCKET || vars.AWS_S3_BUCKET }}
+          INTERNSHIP_FOLDER: ./Internships
+        run: node scripts/sync-pending-internships.js
+
+      - name: Restore pipeline cache (fallback when S3 is not configured)
+        if: vars.AWS_DATA_S3_BUCKET == '' && vars.AWS_S3_BUCKET == ''
+        uses: actions/cache@v4
+        with:
+          path: |
+            Internships
+          key: bi-cache-${{ github.run_id }}
+          restore-keys: |
+            pipeline-state-
+            bi-cache-
+
+      - name: Validate GROQ_API_KEY secret
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "Missing required secret: GROQ_API_KEY"
+            exit 1
+          fi
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+
+      - name: Extract BI data
+        run: node src/bi/extractBiData.js
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          INTERNSHIP_FOLDER: ./Internships
+
+      - name: Upload updated bi_data.json to S3
+        if: vars.AWS_DATA_S3_BUCKET != '' || vars.AWS_S3_BUCKET != ''
+        env:
+          DATA_BUCKET: ${{ vars.AWS_DATA_S3_BUCKET || vars.AWS_S3_BUCKET }}
+        run: |
+          if [ -f ./frontend/public/bi_data.json ]; then
+            aws s3 cp ./frontend/public/bi_data.json "s3://${DATA_BUCKET}/bi_data.json" --cache-control "no-cache,must-revalidate" --content-type "application/json"
+          fi
+
+      - name: Also upload bi_data.json to frontend S3 bucket (if separate)
+        if: vars.AWS_S3_BUCKET != '' && vars.AWS_DATA_S3_BUCKET != '' && vars.AWS_S3_BUCKET != vars.AWS_DATA_S3_BUCKET
+        run: |
+          if [ -f ./frontend/public/bi_data.json ]; then
+            aws s3 cp ./frontend/public/bi_data.json "s3://${{ vars.AWS_S3_BUCKET }}/bi_data.json" --cache-control "no-cache,must-revalidate" --content-type "application/json"
+          fi
+
+      - name: Commit updated bi_data.json if changed
+        id: commit_bi
+        run: |
+          if [ -n "$(git status --porcelain frontend/public/bi_data.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add frontend/public/bi_data.json
+            git commit -m "chore(bi): update extracted internship data [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          else
+            echo "No changes in frontend/public/bi_data.json."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy-github-pages:
+    name: Update GitHub Pages
+    needs: extract-bi
+    if: needs.extract-bi.outputs.changed == 'true' && vars.ENABLE_GITHUB_PAGES == 'true'
+    uses: ./.github/workflows/deploy-frontend.yml
+    with:
+      target: github-pages
+      ref: ${{ needs.extract-bi.outputs.commit_sha }}

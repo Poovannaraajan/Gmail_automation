@@ -9,7 +9,8 @@ This repository uses GitHub Actions for continuous integration, deployment, and 
 | **CI** | `.github/workflows/ci.yml` | `push` / `pull_request` to `main`, manual | Backend syntax & `node --test` across Node `20.x` & `22.x`, frontend `oxlint` & `vite build` across `20.x` & `22.x`, and `npm audit --audit-level=high`. |
 | **Deploy Frontend** | `.github/workflows/deploy-frontend.yml` | `push` to `main` (`frontend/**`), manual | Builds `frontend/` and deploys to GitHub Pages and/or AWS S3. |
 | **Deploy Backend to AWS EC2** | `.github/workflows/deploy-ec2.yml` | `push` to `main` (`src/**`, `package*.json`), manual | SSHs into EC2, fast-forward pulls `main`, runs `npm ci --omit=dev`, and runs `npm run check`. |
-| **Scheduled Internship Pipeline** | `.github/workflows/scheduled-pipeline.yml` | Every 6 hours (`0 */6 * * *`), manual | Runs `src/index.js` and `src/bi/extractBiData.js`, restores email state from S3, uploads new `Internships/` files + state + `bi_data.json` to S3, commits `frontend/public/bi_data.json`, and auto-redeploys GitHub Pages if `bi_data.json` changed. |
+| **Scheduled Email Fetch** | `.github/workflows/scheduled-email-fetch.yml` | Every 6 hours (`0 */6 * * *`), manual | Restores email state from S3, runs `src/index.js` (7-hour lookback), and uploads new `Internships/` files + state JSONs to S3. |
+| **Scheduled BI Extraction** | `.github/workflows/scheduled-bi-extraction.yml` | Every 24 hours (`15 0 * * *`), manual | Downloads only unextracted `Internships/` files from S3, runs `src/bi/extractBiData.js`, uploads `bi_data.json` to S3, commits `frontend/public/bi_data.json`, and auto-redeploys GitHub Pages if changed. |
 
 ---
 
@@ -54,7 +55,7 @@ Ensure `.env` and `token.json` already exist on the EC2 instance inside `EC2_APP
 
 ---
 
-### 3. Scheduled Pipeline & S3 Data Storage (`scheduled-pipeline.yml`)
+### 3. Scheduled Workflows & S3 Data Storage (`scheduled-email-fetch.yml` & `scheduled-bi-extraction.yml`)
 
 Add **Repository Variable**:
 - `SCHEDULED_PIPELINE_ENABLED` = `true`
@@ -76,12 +77,9 @@ To permanently store downloaded PDFs/DOCXs (`Internships/`), email state (`proce
    - `AWS_ACCESS_KEY_ID`
    - `AWS_SECRET_ACCESS_KEY`
 
-The workflow restores only `s3://<bucket>/state/` (`processed_emails.json` & `unprocessed_emails.json`) before running so runs stay fast, then uploads:
-- `s3://<bucket>/Internships/` (newly downloaded PDFs/DOCXs/TXTs—existing files in S3 are preserved)
-- `s3://<bucket>/state/processed_emails.json` & `unprocessed_emails.json`
-- `s3://<bucket>/bi_data.json`
-
-When `frontend/public/bi_data.json` changes and `ENABLE_GITHUB_PAGES=true`, the workflow automatically calls `deploy-frontend.yml` via `workflow_call` to redeploy GitHub Pages with the new commit.
+How the two schedules coordinate through S3:
+- **`scheduled-email-fetch.yml` (every 6 hours):** Restores only `s3://<bucket>/state/` (`processed_emails.json` & `unprocessed_emails.json`), fetches emails from the last **7 hours** (`GMAIL_LOOKBACK_HOURS=7`), and uploads newly downloaded attachments to `s3://<bucket>/Internships/` plus updated `state/`.
+- **`scheduled-bi-extraction.yml` (every 24 hours at `00:15 UTC`):** Lists `s3://<bucket>/Internships/`, downloads only files missing from `frontend/public/bi_data.json` via `scripts/sync-pending-internships.js`, runs `src/bi/extractBiData.js`, uploads `s3://<bucket>/bi_data.json`, commits `frontend/public/bi_data.json`, and calls `deploy-frontend.yml` via `workflow_call` to redeploy GitHub Pages if `bi_data.json` changed.
 
 > [!IMPORTANT]
 > **Google OAuth Refresh Token Expiry:** If your Google Cloud OAuth Consent Screen is in **Testing** status, refresh tokens expire after **7 days**. Publish the app to **Production** (or re-authorize and update `GMAIL_TOKEN_JSON` periodically) for long-running headless schedules.

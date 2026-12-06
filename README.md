@@ -38,7 +38,7 @@ flowchart TD
 
 ## ✨ Features
 
-- **Automated Email Scraping**: Continuously monitors a Gmail inbox for placement-related emails, strictly querying the last 24-hours of emails via dynamic timestamps to prevent rate limiting.
+- **Automated Email Scraping**: Continuously monitors a Gmail inbox for placement-related emails, strictly querying the last 7 hours of emails via dynamic timestamps to prevent rate limiting.
 - **Local Document Parsing**: Uses native Node.js libraries (`pdf-parse`, `mammoth`) to silently rip text from downloaded `.pdf` and `.docx` attachments without needing external conversion APIs.
 - **AI-Powered Data Extraction**: Leverages the Groq API (running `llama` / `qwen` models) for blazing-fast zero-shot classification to verify B.Tech CSE eligibility, extract the hiring company, the specific job role, and an array of required tech skills.
 - **Amazon S3 Integration**: Automatically synchronizes extracted data to an AWS S3 bucket, creating a reliable and highly available storage backend optimized for autonomous, scheduled deployment via EC2 Cron jobs.

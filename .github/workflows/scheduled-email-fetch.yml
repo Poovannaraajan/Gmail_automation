@@ -1,4 +1,4 @@
-name: Scheduled Internship Pipeline
+name: Scheduled Email Fetch
 
 on:
   schedule:
@@ -6,23 +6,15 @@ on:
     - cron: '0 */6 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-
 concurrency:
-  group: scheduled-pipeline
+  group: scheduled-email-fetch
   cancel-in-progress: false
 
 jobs:
-  run-pipeline:
-    name: Fetch Emails & Extract BI Data
+  fetch-emails:
+    name: Fetch & Classify Internship Emails
     if: github.event_name == 'workflow_dispatch' || vars.SCHEDULED_PIPELINE_ENABLED == 'true'
     runs-on: ubuntu-latest
-    outputs:
-      changed: ${{ steps.commit_bi.outputs.changed }}
-      commit_sha: ${{ steps.commit_bi.outputs.commit_sha }}
 
     steps:
       - name: Checkout repository
@@ -62,6 +54,7 @@ jobs:
           path: |
             processed_emails.json
             unprocessed_emails.json
+            Internships
           key: pipeline-state-${{ github.run_id }}
           restore-keys: |
             pipeline-state-
@@ -87,7 +80,7 @@ jobs:
         env:
           GMAIL_TOKEN_JSON: ${{ secrets.GMAIL_TOKEN_JSON }}
 
-      - name: Fetch recent internship emails
+      - name: Fetch recent internship emails (last 7 hours)
         run: node src/index.js
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
@@ -95,18 +88,13 @@ jobs:
           GOOGLE_REDIRECT_URI: ${{ secrets.GOOGLE_REDIRECT_URI }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           INTERNSHIP_FOLDER: ./Internships
-
-      - name: Extract BI data
-        run: node src/bi/extractBiData.js
-        env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          INTERNSHIP_FOLDER: ./Internships
+          GMAIL_LOOKBACK_HOURS: '7'
 
       - name: Remove temporary token file
         if: always()
         run: rm -f token.json
 
-      - name: Upload new Internships, state, and bi_data.json to S3
+      - name: Upload new Internships & email state to S3
         if: vars.AWS_DATA_S3_BUCKET != '' || vars.AWS_S3_BUCKET != ''
         env:
           DATA_BUCKET: ${{ vars.AWS_DATA_S3_BUCKET || vars.AWS_S3_BUCKET }}
@@ -120,40 +108,3 @@ jobs:
           if [ -f ./unprocessed_emails.json ]; then
             aws s3 cp ./unprocessed_emails.json "s3://${DATA_BUCKET}/state/unprocessed_emails.json" --content-type "application/json"
           fi
-          if [ -f ./frontend/public/bi_data.json ]; then
-            aws s3 cp ./frontend/public/bi_data.json "s3://${DATA_BUCKET}/bi_data.json" --cache-control "no-cache,must-revalidate" --content-type "application/json"
-          fi
-
-      - name: Also upload bi_data.json to frontend S3 bucket (if separate)
-        if: vars.AWS_S3_BUCKET != '' && vars.AWS_DATA_S3_BUCKET != '' && vars.AWS_S3_BUCKET != vars.AWS_DATA_S3_BUCKET
-        run: |
-          if [ -f ./frontend/public/bi_data.json ]; then
-            aws s3 cp ./frontend/public/bi_data.json "s3://${{ vars.AWS_S3_BUCKET }}/bi_data.json" --cache-control "no-cache,must-revalidate" --content-type "application/json"
-          fi
-
-      - name: Commit updated bi_data.json if changed
-        id: commit_bi
-        run: |
-          if [ -n "$(git status --porcelain frontend/public/bi_data.json)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add frontend/public/bi_data.json
-            git commit -m "chore(bi): update extracted internship data [skip ci]"
-            git pull --rebase origin main
-            git push origin HEAD:main
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          else
-            echo "No changes in frontend/public/bi_data.json."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          fi
-
-  deploy-github-pages:
-    name: Update GitHub Pages
-    needs: run-pipeline
-    if: needs.run-pipeline.outputs.changed == 'true' && vars.ENABLE_GITHUB_PAGES == 'true'
-    uses: ./.github/workflows/deploy-frontend.yml
-    with:
-      target: github-pages
-      ref: ${{ needs.run-pipeline.outputs.commit_sha }}

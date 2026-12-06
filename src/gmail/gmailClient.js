@@ -1,5 +1,13 @@
 const { google } = require('googleapis');
 
+const DEFAULT_LOOKBACK_HOURS = 7;
+
+function buildDefaultQuery(nowMs = Date.now(), lookbackHours = DEFAULT_LOOKBACK_HOURS) {
+  const lookbackSeconds = Math.floor(lookbackHours * 60 * 60);
+  const cutoffEpoch = Math.floor(nowMs / 1000) - lookbackSeconds;
+  return `after:${cutoffEpoch}`;
+}
+
 /**
  * Fetches recent unread emails that match the query
  */
@@ -7,9 +15,9 @@ async function fetchRecentEmails(auth, query = null, maxResults = 500) {
   const gmail = google.gmail({ version: 'v1', auth });
 
   if (!query) {
-    // Calculate exactly 24 hours ago in Unix epoch seconds
-    const twentyFourHoursAgo = Math.floor(Date.now() / 1000) - (24 * 60 * 60);
-    query = `after:${twentyFourHoursAgo}`;
+    const envHours = Number(process.env.GMAIL_LOOKBACK_HOURS);
+    const lookbackHours = Number.isFinite(envHours) && envHours > 0 ? envHours : DEFAULT_LOOKBACK_HOURS;
+    query = buildDefaultQuery(Date.now(), lookbackHours);
   }
 
   const response = await gmail.users.messages.list({
@@ -108,6 +116,7 @@ async function fetchEmailById(auth, id) {
 }
 
 module.exports = {
+  buildDefaultQuery,
   fetchRecentEmails,
   fetchEmailById,
 };
