@@ -401,5 +401,239 @@
     "company_name": "ZS Associates",
     "role": "AI Engineer",
     "skills": []
+  },
+  "1a2405157fe8f1f0_EMotorad_JD_Associate_Content_Brand_Marketing-b391bdf2.pdf": {
+    "company_name": "EMotorad",
+    "role": "Associate - Content & Brand Marketing",
+    "skills": [
+      "writing",
+      "English grammar, spelling and structure",
+      "detail orientation",
+      "technology and mobility curiosity",
+      "consumer product knowledge",
+      "comfort with AI tools",
+      "ability to take feedback",
+      "basic SEO knowledge (Google Search Console, Ahrefs, Semrush)",
+      "writing in Hindi or other Indian languages",
+      "Spanish language ability",
+      "interest in cycling, EVs or fitness",
+      "Canva",
+      "basic video editing"
+    ]
+  },
+  "1a2405157fe8f1f0_EMotorad_JD_Associate_Data_Research-02e5c42d.pdf": {
+    "company_name": "EMotorad",
+    "role": "Associate - Data & Research",
+    "skills": [
+      "Excel",
+      "Google Sheets",
+      "Pivot tables",
+      "Lookups",
+      "Charts",
+      "Basic statistics",
+      "Structured thinking",
+      "Clear writing",
+      "AI tools for research",
+      "SQL",
+      "Python",
+      "Looker Studio",
+      "Survey tools (Google Forms, Typeform)",
+      "Google Analytics 4",
+      "Search Console"
+    ]
+  },
+  "1a240cf4e7ea9db7_JD_for_Campus_-_Product_Control_-_Intern.pdf": {
+    "company_name": "HSBC",
+    "role": "Intern",
+    "skills": [
+      "VBA"
+    ]
+  },
+  "1a244eecedeca78b_JD_-_NPD__CSE_.pdf": {
+    "company_name": "Novus Hi-Tech Robotics Systemz Pvt. Ltd.",
+    "role": "Graduate Engineer Trainee – NPD (CSE)",
+    "skills": [
+      "C++",
+      "Python",
+      "Object-oriented programming",
+      "Linux (Ubuntu)",
+      "Shell scripting",
+      "Git",
+      "ROS",
+      "ROS2",
+      "Gazebo",
+      "NVIDIA Isaac Sim",
+      "Robotics software development",
+      "Simulation environments",
+      "CAN",
+      "UART",
+      "Modbus",
+      "EtherCAT",
+      "I2C",
+      "Hardware-software integration",
+      "Oscilloscopes",
+      "Multimeters",
+      "Debugging",
+      "Functional testing",
+      "System validation"
+    ]
+  },
+  "1a244eecedeca78b_JD_-_NPD__Electrical_.pdf": {
+    "company_name": "Novus Hi-Tech Robotics Systemz Pvt. Ltd.",
+    "role": "Graduate Engineer Trainee – NPD (Electrical)",
+    "skills": [
+      "Electrical and electronics fundamentals",
+      "Embedded systems",
+      "Microcontrollers",
+      "Motors",
+      "Motor drivers",
+      "Sensors",
+      "Actuators",
+      "CAN communication interface",
+      "UART communication interface",
+      "SPI communication interface",
+      "I2C communication interface",
+      "Electrical wiring",
+      "Component interfacing",
+      "Oscilloscope usage",
+      "Multimeter usage",
+      "Hardware testing",
+      "Troubleshooting",
+      "System validation",
+      "Hardware prototyping",
+      "Electrical system integration",
+      "Robotics projects",
+      "Mechatronics"
+    ]
+  },
+  "1a244eecedeca78b_JD_-_Solutions.pdf": {
+    "company_name": "Novus Hi-Tech Robotics Systemz Pvt. Ltd.",
+    "role": "Graduate Engineer Trainee – Solutions",
+    "skills": [
+      "Mechanical engineering fundamentals",
+      "Material-handling systems knowledge",
+      "Industrial automation awareness",
+      "Robotics applications awareness",
+      "AutoCAD",
+      "Engineering drawing reading and preparation",
+      "MS Excel for data handling and calculations",
+      "Software automation concepts",
+      "Mechanical, electrical and automation system integration",
+      "Analytical skills",
+      "Problem‑solving skills",
+      "Communication skills"
+    ]
+  },
+  "EMotorad_JD.txt": {
+    "company_name": "EMotorad",
+    "role": "Associate - Content & Brand Marketing, Associate - Data & Research",
+    "skills": [
+      "Content Writing",
+      "Brand Marketing",
+      "Data Analysis",
+      "Research",
+      "Communication"
+    ]
+  },
+  "HSBC_JD.txt": {
+    "company_name": "HSBC",
+    "role": "Intern",
+    "skills": []
+  },
+  "Hindustan_Unilever_Limited_JD.txt": {
+    "company_name": "Hindustan Unilever Limited",
+    "role": "Internship",
+    "skills": []
+  },
+  "ION_Group_JD.txt": {
+    "company_name": "ION Group",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "Lumina_Datamatics_Ltd_JD.txt": {
+    "company_name": "Lumina Datamatics Ltd",
+    "role": "N/A",
+    "skills": []
+  },
+  "Novus_Hi-Tech_JD.txt": {
+    "company_name": "Novus Hi-Tech",
+    "role": "Dream Internship/Placement",
+    "skills": []
+  },
+  "PWC_JD.txt": {
+    "company_name": "PWC",
+    "role": "N/A",
+    "skills": []
+  },
+  "VizExperts_JD.txt": {
+    "company_name": "VizExperts",
+    "role": "AI Developer Intern",
+    "skills": [
+      "Computer Vision",
+      "Image Processing",
+      "Python",
+      "Artificial Intelligence",
+      "Machine Learning"
+    ]
+  },
+  "Whirlpool_JD.txt": {
+    "company_name": "Whirlpool",
+    "role": "N/A",
+    "skills": []
+  },
+  "Zanskar_JD.txt": {
+    "company_name": "Zanskar",
+    "role": "Product Internship",
+    "skills": [
+      "API"
+    ]
+  },
+  "Zen_Data_Shastra_JD.txt": {
+    "company_name": "Zen Data Shastra",
+    "role": "N/A",
+    "skills": []
+  },
+  "embedUR_systems_JD.txt": {
+    "company_name": "embedUR systems",
+    "role": "Software Development Engineer (SDE) / Software QA Engineer",
+    "skills": [
+      "C programming",
+      "Python",
+      "Networking/Wi‑Fi (IEEE 802.11)",
+      "IoT",
+      "Manual testing",
+      "Automation testing",
+      "Functional testing",
+      "Regression testing",
+      "Performance testing",
+      "AI/ML",
+      "Machine learning models",
+      "Linear algebra",
+      "Calculus",
+      "Statistics"
+    ]
+  },
+  "xponent.ai_JD.txt": {
+    "company_name": "xponent.ai",
+    "role": "Data Engineer (starting with an internship)",
+    "skills": [
+      "SQL",
+      "Python"
+    ]
+  },
+  "Airtel_JD.txt": {
+    "company_name": "Airtel",
+    "role": "N/A",
+    "skills": []
+  },
+  "Airtel_SYNC_JD.txt": {
+    "company_name": "Airtel SYNC",
+    "role": "N/A",
+    "skills": []
+  },
+  "Ashiana_Housing_Limited_JD.txt": {
+    "company_name": "Ashiana Housing Limited",
+    "role": "N/A",
+    "skills": []
   }
 }
