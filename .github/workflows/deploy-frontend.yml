@@ -17,6 +17,18 @@ on:
           - github-pages
           - s3
           - both
+  workflow_call:
+    inputs:
+      target:
+        description: Deployment target
+        required: false
+        default: github-pages
+        type: string
+      ref:
+        description: Git ref or SHA to check out
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -31,7 +43,7 @@ jobs:
   build-github-pages:
     name: Build for GitHub Pages
     if: >-
-      (github.event_name == 'workflow_dispatch' && (inputs.target == 'github-pages' || inputs.target == 'both')) ||
+      ((github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') && (inputs.target == 'github-pages' || inputs.target == 'both')) ||
       (github.event_name == 'push' && vars.ENABLE_GITHUB_PAGES == 'true')
     runs-on: ubuntu-latest
     defaults:
@@ -41,6 +53,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -84,7 +98,7 @@ jobs:
   deploy-s3:
     name: Deploy to AWS S3
     if: >-
-      (github.event_name == 'workflow_dispatch' && (inputs.target == 's3' || inputs.target == 'both')) ||
+      ((github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') && (inputs.target == 's3' || inputs.target == 'both')) ||
       (github.event_name == 'push' && vars.AWS_S3_BUCKET != '')
     runs-on: ubuntu-latest
     defaults:
@@ -94,6 +108,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

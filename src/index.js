@@ -148,6 +148,7 @@ async function main() {
 
   } catch (error) {
     console.error("An error occurred during execution:", error);
+    process.exitCode = 1;
   }
 }
 

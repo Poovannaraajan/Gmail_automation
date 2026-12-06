@@ -9,7 +9,7 @@ This repository uses GitHub Actions for continuous integration, deployment, and 
 | **CI** | `.github/workflows/ci.yml` | `push` / `pull_request` to `main`, manual | Backend syntax & `node --test` across Node `20.x` & `22.x`, frontend `oxlint` & `vite build` across `20.x` & `22.x`, and `npm audit --audit-level=high`. |
 | **Deploy Frontend** | `.github/workflows/deploy-frontend.yml` | `push` to `main` (`frontend/**`), manual | Builds `frontend/` and deploys to GitHub Pages and/or AWS S3. |
 | **Deploy Backend to AWS EC2** | `.github/workflows/deploy-ec2.yml` | `push` to `main` (`src/**`, `package*.json`), manual | SSHs into EC2, fast-forward pulls `main`, runs `npm ci --omit=dev`, and runs `npm run check`. |
-| **Scheduled Internship Pipeline** | `.github/workflows/scheduled-pipeline.yml` | Every 6 hours (`0 */6 * * *`), manual | Runs `src/index.js` and `src/bi/extractBiData.js`, syncs `Internships/`, state JSONs, and `bi_data.json` to S3 (or falls back to Actions cache), and commits updated `frontend/public/bi_data.json`. |
+| **Scheduled Internship Pipeline** | `.github/workflows/scheduled-pipeline.yml` | Every 6 hours (`0 */6 * * *`), manual | Runs `src/index.js` and `src/bi/extractBiData.js`, restores email state from S3, uploads new `Internships/` files + state + `bi_data.json` to S3, commits `frontend/public/bi_data.json`, and auto-redeploys GitHub Pages if `bi_data.json` changed. |
 
 ---
 
@@ -76,16 +76,15 @@ To permanently store downloaded PDFs/DOCXs (`Internships/`), email state (`proce
    - `AWS_ACCESS_KEY_ID`
    - `AWS_SECRET_ACCESS_KEY`
 
-The workflow restores `s3://<bucket>/Internships/` and `s3://<bucket>/state/` before running, then uploads:
-- `s3://<bucket>/Internships/` (all downloaded PDFs/DOCXs/TXTs)
+The workflow restores only `s3://<bucket>/state/` (`processed_emails.json` & `unprocessed_emails.json`) before running so runs stay fast, then uploads:
+- `s3://<bucket>/Internships/` (newly downloaded PDFs/DOCXs/TXTs—existing files in S3 are preserved)
 - `s3://<bucket>/state/processed_emails.json` & `unprocessed_emails.json`
 - `s3://<bucket>/bi_data.json`
 
+When `frontend/public/bi_data.json` changes and `ENABLE_GITHUB_PAGES=true`, the workflow automatically calls `deploy-frontend.yml` via `workflow_call` to redeploy GitHub Pages with the new commit.
+
 > [!IMPORTANT]
 > **Google OAuth Refresh Token Expiry:** If your Google Cloud OAuth Consent Screen is in **Testing** status, refresh tokens expire after **7 days**. Publish the app to **Production** (or re-authorize and update `GMAIL_TOKEN_JSON` periodically) for long-running headless schedules.
-
-> [!NOTE]
-> Commits pushed by `GITHUB_TOKEN` do not automatically trigger other workflows (`deploy-frontend.yml` for GitHub Pages). If you host on GitHub Pages, either trigger `Deploy Frontend` manually or replace `GITHUB_TOKEN` checkout with a Personal Access Token / GitHub App token.
 
 ---
 
