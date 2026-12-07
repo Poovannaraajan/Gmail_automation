@@ -635,5 +635,44 @@
     "company_name": "Ashiana Housing Limited",
     "role": "N/A",
     "skills": []
+  },
+  "AB_InBev_GCC_JD.txt": {
+    "company_name": "AB InBev GCC",
+    "role": "Tech Intern",
+    "skills": [
+      "Python",
+      "SQL",
+      "Statistics",
+      "Machine Learning",
+      "Power BI",
+      "Anaplan",
+      "Process Mining",
+      "Data Engineering",
+      "Cloud Platforms",
+      "Java",
+      "APIs",
+      "Databases",
+      "Generative AI"
+    ]
+  },
+  "Arrise_Solutions_JD.txt": {
+    "company_name": "Arrise Solutions",
+    "role": "N/A",
+    "skills": []
+  },
+  "Aumyaa_Consulting_Services_JD.txt": {
+    "company_name": "Aumyaa Consulting Services",
+    "role": "N/A",
+    "skills": []
+  },
+  "Bosch_Global_Software_Technologies__BGSW__JD.txt": {
+    "company_name": "Bosch Global Software Technologies (BGSW)",
+    "role": "AI Hackathon",
+    "skills": []
+  },
+  "DHL_IT_Services_JD.txt": {
+    "company_name": "DHL IT Services",
+    "role": "N/A",
+    "skills": []
   }
 }
