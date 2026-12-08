@@ -674,5 +674,136 @@
     "company_name": "DHL IT Services",
     "role": "N/A",
     "skills": []
+  },
+  "1a250669214f882c_Software_Engineer_Intern.pdf": {
+    "company_name": null,
+    "role": "Software Engineer Intern",
+    "skills": [
+      "Python",
+      "C#",
+      "JavaScript",
+      "Angular",
+      "React",
+      "Generative AI tools",
+      "software development",
+      "debugging",
+      "unit testing"
+    ]
+  },
+  "1a253e77fa3b3d75_JD_FlexTool_Developer_Intern.docx": {
+    "company_name": "Schneider Electric",
+    "role": "Full-Stack Software Developer – FlexTool",
+    "skills": [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "React",
+      "TypeScript",
+      "Vite",
+      "JavaScript",
+      "REST APIs",
+      "Git",
+      "Automated software testing",
+      "Object-oriented design",
+      "Modular software design",
+      "pandas",
+      "NumPy",
+      "PuLP",
+      "Linear programming",
+      "pytest",
+      "API testing",
+      "Regression testing"
+    ]
+  },
+  "1a25417f8ed6adb8_JD_FlexTool_Developer_Intern.docx": {
+    "company_name": "Schneider Electric",
+    "role": "Full-Stack Software Developer – FlexTool (Internship)",
+    "skills": [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "React",
+      "TypeScript",
+      "Vite",
+      "REST APIs",
+      "Git",
+      "Automated software testing",
+      "JavaScript",
+      "Object-oriented design",
+      "Modular software design",
+      "Unit testing",
+      "Integration testing",
+      "API testing",
+      "Regression testing",
+      "pandas",
+      "NumPy",
+      "PuLP",
+      "Linear programming",
+      "Numerical optimisation",
+      "Analytical problem solving",
+      "English communication"
+    ]
+  },
+  "1a2547bc4672161b_Campus_Pool_Assessment_Test_UserFlow_-_R3.pdf": {
+    "company_name": "Johnson Controls",
+    "role": null,
+    "skills": []
+  },
+  "1a254a4039c22f72_Business_Development_Representative_Intern.pdf": {
+    "company_name": "Mailmodo",
+    "role": "Business Development Representative Intern",
+    "skills": [
+      "strong communication",
+      "research",
+      "organisational skills",
+      "interest in sales",
+      "interest in partnerships",
+      "business development",
+      "initiative",
+      "curiosity",
+      "consistent follow-through",
+      "willingness to learn",
+      "availability for full six-month internship"
+    ]
+  },
+  "Amgen_JD.txt": {
+    "company_name": "Amgen",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "Cloudangles_JD.txt": {
+    "company_name": "Cloudangles",
+    "role": "N/A",
+    "skills": []
+  },
+  "Commonwealth_Bank_of_Australia__CBA__JD.txt": {
+    "company_name": "Commonwealth Bank of Australia (CBA)",
+    "role": "N/A",
+    "skills": []
+  },
+  "Johnson_Controls_India_JD.txt": {
+    "company_name": "Johnson Controls India",
+    "role": "N/A",
+    "skills": []
+  },
+  "Lyric.ai_JD.txt": {
+    "company_name": "Lyric.ai",
+    "role": "Dream Internship",
+    "skills": []
+  },
+  "MAILMODO_JD.txt": {
+    "company_name": "MAILMODO",
+    "role": "N/A",
+    "skills": []
+  },
+  "Schneider_Electric_JD.txt": {
+    "company_name": "Schneider Electric",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "Wipro_Pari_JD.txt": {
+    "company_name": "Wipro Pari",
+    "role": "Various roles including Cost Optimisation, Market Intelligence (Automation), and Product & Program Management",
+    "skills": []
   }
 }
