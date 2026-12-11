@@ -860,5 +860,116 @@
     "company_name": "Tanla Platforms",
     "role": "Regular offer Internship",
     "skills": []
+  },
+  "1a263bea45f4f2d1_MIB__Software_Engineer__JD.pdf": {
+    "company_name": "Societe Generale Global Solution Centre",
+    "role": "Software Engineer",
+    "skills": [
+      "Java",
+      ".NET",
+      "Angular",
+      "React",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Selenium",
+      "Python",
+      "TypeScript",
+      "SQL",
+      "Analytical problem‑solving",
+      "Communication",
+      "Collaboration",
+      "Willingness to learn new technologies"
+    ]
+  },
+  "1a263e5fc4709fc9_Job_Description_-_Amagi_SDE_Intern_.docx__2___1___1_.pdf": {
+    "company_name": "Amagi",
+    "role": "Software Development Engineer Intern",
+    "skills": [
+      "Data structures",
+      "Algorithms",
+      "Software design",
+      "Python",
+      "Golang",
+      "Java",
+      "C++",
+      "Object-Oriented Programming (OOP)",
+      "Shell scripting",
+      "Software testing principles",
+      "QA methodologies",
+      "Testing frameworks",
+      "Linux fundamentals",
+      "Log file analysis",
+      "System troubleshooting",
+      "API testing",
+      "Postman",
+      "cURL",
+      "Agile methodology",
+      "Written communication",
+      "Oral communication"
+    ]
+  },
+  "Amagi_Labs_JD.txt": {
+    "company_name": "Amagi Labs",
+    "role": "SDE Intern",
+    "skills": []
+  },
+  "LPL_Financial_JD.txt": {
+    "company_name": "LPL Financial",
+    "role": "N/A",
+    "skills": []
+  },
+  "LTM_JD.txt": {
+    "company_name": "LTM",
+    "role": "N/A",
+    "skills": []
+  },
+  "Labcorp_JD.txt": {
+    "company_name": "Labcorp",
+    "role": "Data Programmer Intern",
+    "skills": []
+  },
+  "LifeSciences_Consultants_JD.txt": {
+    "company_name": "LifeSciences Consultants",
+    "role": "N/A",
+    "skills": [
+      "Problem solving",
+      "Quantitative reasoning",
+      "Verbal reasoning"
+    ]
+  },
+  "NAP_JD.txt": {
+    "company_name": "NAP",
+    "role": "N/A",
+    "skills": [
+      "Swift",
+      "AppKit",
+      "Metal",
+      "Zig",
+      "systems programming",
+      "PTYs",
+      "daemons",
+      "networking"
+    ]
+  },
+  "QSC_JD.txt": {
+    "company_name": "QSC",
+    "role": "N/A",
+    "skills": []
+  },
+  "Societe_Generale_Global_Solution_Centre_JD.txt": {
+    "company_name": "Societe Generale Global Solution Centre",
+    "role": "N/A",
+    "skills": []
+  },
+  "Synchrony_InfoSec_JD.txt": {
+    "company_name": "Synchrony InfoSec",
+    "role": "Cybersecurity Internship",
+    "skills": []
+  },
+  "Wipro_JD.txt": {
+    "company_name": "Wipro",
+    "role": "Super Dream Internship",
+    "skills": []
   }
 }
