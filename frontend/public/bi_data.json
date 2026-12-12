@@ -971,5 +971,15 @@
     "company_name": "Wipro",
     "role": "Super Dream Internship",
     "skills": []
+  },
+  "Dr._Reddy_s_Laboratories_JD.txt": {
+    "company_name": "Dr. Reddy's Laboratories",
+    "role": "SCM Intern",
+    "skills": []
+  },
+  "NXP_Semiconductors_JD.txt": {
+    "company_name": "NXP Semiconductors",
+    "role": "N/A",
+    "skills": []
   }
 }
