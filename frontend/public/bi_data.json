@@ -981,5 +981,102 @@
     "company_name": "NXP Semiconductors",
     "role": "N/A",
     "skills": []
+  },
+  "1a273d2fe1285164_JD_-_Product_Intern.pdf": {
+    "company_name": "Varaha",
+    "role": "Product Intern",
+    "skills": [
+      "AI tools (e.g., Claude)",
+      "SQL",
+      "Python",
+      "Spreadsheets",
+      "Clear communication",
+      "Hindi (required)",
+      "Marathi (optional)",
+      "Gujarati (optional)",
+      "Willingness to travel to field sites",
+      "Ownership and task completion",
+      "Interest in product management",
+      "Experience with dashboards (good to have)",
+      "App testing (good to have)",
+      "Interest in climate or agriculture"
+    ]
+  },
+  "1a2743830eff4892_Agilisium_Tech_JD.docx": {
+    "company_name": "Agilisium Consulting",
+    "role": "Trainee Engineer",
+    "skills": [
+      "Python",
+      "SQL",
+      "JavaScript",
+      "Node.js",
+      "React.js",
+      "AWS",
+      "Azure",
+      "GCP",
+      "programming fundamentals",
+      "problem solving",
+      "logical thinking"
+    ]
+  },
+  "Agilisium_Consulting_JD.txt": {
+    "company_name": "Agilisium Consulting",
+    "role": "Dream Core Internship",
+    "skills": []
+  },
+  "Airbus_JD.txt": {
+    "company_name": "Airbus",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "J_J_JD.txt": {
+    "company_name": "J&J",
+    "role": "N/A",
+    "skills": []
+  },
+  "Joulestowatts_JD.txt": {
+    "company_name": "Joulestowatts",
+    "role": "N/A",
+    "skills": []
+  },
+  "Mailmodo_JD.txt": {
+    "company_name": "Mailmodo",
+    "role": "N/A",
+    "skills": []
+  },
+  "Palo_Alto_JD.txt": {
+    "company_name": "Palo Alto",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "Ramco_Systems_JD.txt": {
+    "company_name": "Ramco Systems",
+    "role": "Dream Internship",
+    "skills": []
+  },
+  "Spirax_Group_JD.txt": {
+    "company_name": "Spirax Group",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "Tk_Opus_solutions_JD.txt": {
+    "company_name": "Tk Opus solutions",
+    "role": "Software Development Engineer, Machine Learning Engineer, Application Development Engineer",
+    "skills": []
+  },
+  "Varaha_ClimateAg_Pvt._Ltd._JD.txt": {
+    "company_name": "Varaha ClimateAg Pvt. Ltd.",
+    "role": "Product Intern",
+    "skills": [
+      "AI tools",
+      "SQL",
+      "Python",
+      "Hindi"
+    ]
+  },
+  "Yubi_JD.txt": {
+    "company_name": "Yubi",
+    "role": "N/A",
+    "skills": []
   }
 }
