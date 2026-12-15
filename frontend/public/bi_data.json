@@ -1078,5 +1078,67 @@
     "company_name": "Yubi",
     "role": "N/A",
     "skills": []
+  },
+  "ArcelorMittal_Global_Business_and_Technologies_JD.txt": {
+    "company_name": "ArcelorMittal Global Business and Technologies",
+    "role": "Internship + FTE",
+    "skills": []
+  },
+  "Cognizant_JD.txt": {
+    "company_name": "Cognizant",
+    "role": "GenC Campus Hiring Drive",
+    "skills": []
+  },
+  "KNOLSKAPE_SOFTWARE_SOLUTION_Pvt._Ltd_JD.txt": {
+    "company_name": "KNOLSKAPE SOFTWARE SOLUTION Pvt. Ltd",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "Mercari_JD.txt": {
+    "company_name": "Mercari",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "Sigma_Infosolutions_JD.txt": {
+    "company_name": "Sigma Infosolutions",
+    "role": "Dream Internship",
+    "skills": []
+  },
+  "TensorGo_JD.txt": {
+    "company_name": "TensorGo",
+    "role": "Intern",
+    "skills": [
+      "Prompt Engineering",
+      "Computer Vision",
+      "Full Stack Development",
+      "AI",
+      "Problem Solving",
+      "Curiosity"
+    ]
+  },
+  "Trinity_Life_Sciences_JD.txt": {
+    "company_name": "Trinity Life Sciences",
+    "role": "N/A",
+    "skills": []
+  },
+  "Unknown_Company_JD.txt": {
+    "company_name": "N/A",
+    "role": "N/A",
+    "skills": [
+      "Quantitative Aptitude",
+      "Logical Reasoning",
+      "English Communication Skills",
+      "Technical knowledge in respective discipline"
+    ]
+  },
+  "Virtusa_JD.txt": {
+    "company_name": "Virtusa",
+    "role": "N/A",
+    "skills": []
+  },
+  "Xeno_Dream_JD.txt": {
+    "company_name": "Xeno Dream",
+    "role": "N/A",
+    "skills": []
   }
 }
