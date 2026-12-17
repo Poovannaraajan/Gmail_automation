@@ -1155,5 +1155,29 @@
     "company_name": "AB InBev",
     "role": "Tech Internship",
     "skills": []
+  },
+  "Lava_International_JD.txt": {
+    "company_name": "Lava International",
+    "role": "N/A",
+    "skills": []
+  },
+  "Saint_Gobain_India_JD.txt": {
+    "company_name": "Saint Gobain India",
+    "role": "N/A",
+    "skills": []
+  },
+  "Synergy_Maritime_Private_Limited_JD.txt": {
+    "company_name": "Synergy Maritime Private Limited",
+    "role": "Full Stack Engineer",
+    "skills": [
+      "Programming",
+      "Software Engineering",
+      "AI",
+      "Generative AI",
+      "LLM technologies",
+      "API integration",
+      "Problem solving",
+      "Scalable solutions"
+    ]
   }
 }
