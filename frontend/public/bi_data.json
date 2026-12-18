@@ -1179,5 +1179,71 @@
       "Problem solving",
       "Scalable solutions"
     ]
+  },
+  "1a28274be74d439d_Business_System_Analyst_Intern_-_Spring__IT___1_.pdf": {
+    "company_name": null,
+    "role": "College Intern – Business Systems Analyst",
+    "skills": [
+      "analytical skills",
+      "problem-solving skills",
+      "basic programming knowledge",
+      "basic database knowledge",
+      "data analysis",
+      "information systems concepts",
+      "interest in business processes",
+      "ERP knowledge",
+      "AI knowledge",
+      "automation knowledge",
+      "written communication",
+      "verbal communication",
+      "collaboration",
+      "self-motivation",
+      "curiosity",
+      "eagerness to learn"
+    ]
+  },
+  "1a28381f67d3f510_Intern_-_JD__1_.pdf": {
+    "company_name": "DAMAC Properties",
+    "role": "Intern",
+    "skills": [
+      "Python (or other programming language)",
+      "Version control (e.g., Git)",
+      "API development and integration",
+      "Data handling and preparation",
+      "Software testing and quality assurance",
+      "Cloud concepts and operations",
+      "CI/CD pipelines",
+      "Secure development practices",
+      "Privacy and responsible AI principles",
+      "AI/ML model integration and evaluation"
+    ]
+  },
+  "Arrise_Solutions_India_Pvt._Ltd_JD.txt": {
+    "company_name": "Arrise Solutions India Pvt. Ltd",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "DAMAC_Properties_Co._LLC_JD.txt": {
+    "company_name": "DAMAC Properties Co. LLC",
+    "role": "Intern",
+    "skills": [
+      "Data Analytics",
+      "Data Science",
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Robotics",
+      "Cybernetics",
+      "Software Engineering"
+    ]
+  },
+  "NVIDIA_JD.txt": {
+    "company_name": "NVIDIA",
+    "role": "Super Dream Internship",
+    "skills": []
+  },
+  "Solytics_Partners_JD.txt": {
+    "company_name": "Solytics Partners",
+    "role": "N/A",
+    "skills": []
   }
 }
