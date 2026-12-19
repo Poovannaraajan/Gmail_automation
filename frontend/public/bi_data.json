@@ -1245,5 +1245,20 @@
     "company_name": "Solytics Partners",
     "role": "N/A",
     "skills": []
+  },
+  "CNLABS_Test_Services_JD.txt": {
+    "company_name": "CNLABS Test Services",
+    "role": "Dream Internship",
+    "skills": []
+  },
+  "Lyric.AI_JD.txt": {
+    "company_name": "Lyric.AI",
+    "role": "Regular Internship",
+    "skills": []
+  },
+  "Syrma_SGS_Technology_Limited_JD.txt": {
+    "company_name": "Syrma SGS Technology Limited",
+    "role": "N/A",
+    "skills": []
   }
 }
