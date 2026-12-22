@@ -1265,5 +1265,33 @@
     "company_name": "AB InBev GCC India",
     "role": "Product & Engineering",
     "skills": []
+  },
+  "1a2986b1508de3bc_Associate_-_Scaled_AI_JD_2026.pdf": {
+    "company_name": "ZS",
+    "role": "Associate – Scaled AI",
+    "skills": [
+      "Python",
+      "FastAPI (or Flask/Django)",
+      "REST API development",
+      "LangChain",
+      "LlamaIndex",
+      "OpenAI API (or Azure OpenAI, Anthropic, Google Gemini)",
+      "Prompt engineering (zero‑shot, few‑shot, context injection, structured output)",
+      "Retrieval‑Augmented Generation (RAG) pipelines",
+      "Vector databases and embeddings",
+      "SQL (queries, joins, indexing, schema design)",
+      "NoSQL databases",
+      "Git version control",
+      "Object‑oriented programming, data structures, algorithms",
+      "Operating system fundamentals (processes, threads, memory, file systems)",
+      "Concurrency basics",
+      "Evaluation frameworks (RAGAS, DeepEval, LLM‑as‑a‑judge)",
+      "Agentic workflow development (OpenAI Agents SDK, LangChain/LangGraph)"
+    ]
+  },
+  "V4c.Ai_JD.txt": {
+    "company_name": "V4c.Ai",
+    "role": "N/A",
+    "skills": []
   }
 }
