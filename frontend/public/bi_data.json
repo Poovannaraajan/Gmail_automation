@@ -1293,5 +1293,10 @@
     "company_name": "V4c.Ai",
     "role": "N/A",
     "skills": []
+  },
+  "HCLTech_JD.txt": {
+    "company_name": "HCLTech",
+    "role": "Internship (Capstone Project)",
+    "skills": []
   }
 }
