@@ -1298,5 +1298,15 @@
     "company_name": "HCLTech",
     "role": "Internship (Capstone Project)",
     "skills": []
+  },
+  "TCS_JD.txt": {
+    "company_name": "TCS",
+    "role": "N/A",
+    "skills": []
+  },
+  "Virbac_Biologicals_Private_Limited_JD.txt": {
+    "company_name": "Virbac Biologicals Private Limited",
+    "role": "Dream Core Internship",
+    "skills": []
   }
 }
