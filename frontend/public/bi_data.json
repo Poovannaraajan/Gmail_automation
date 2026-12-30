@@ -1339,5 +1339,39 @@
     "company_name": "Aptos",
     "role": "Dream Internship",
     "skills": []
+  },
+  "1a2c0d54c0803b98_Software_Development_-_Intern.docx": {
+    "company_name": "STGI Technologies and Consulting Private Limited",
+    "role": "Software Development Intern",
+    "skills": [
+      "Python",
+      "Django",
+      ".NET",
+      "JavaScript",
+      "UI",
+      "AI",
+      "HTML",
+      "CSS",
+      "SQL",
+      "REST APIs",
+      "Web application development",
+      "API development",
+      "Bug fixing",
+      "Debugging",
+      "Code reviews",
+      "Database handling",
+      "Backend services",
+      "Agile development"
+    ]
+  },
+  "STGI_Technologies_Consulting_Private_Limited_JD.txt": {
+    "company_name": "STGI Technologies Consulting Private Limited",
+    "role": "Software Development Intern",
+    "skills": [
+      "Software Development",
+      "Fintech",
+      "Agile Methodologies",
+      "Product Development"
+    ]
   }
 }
