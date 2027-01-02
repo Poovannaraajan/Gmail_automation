@@ -1383,5 +1383,73 @@
     "company_name": "Sargent & Lundy",
     "role": "N/A",
     "skills": []
+  },
+  "1a2d496c03a3ef89_Ashva_JD_-_Digital_Marketing_Intern.pdf": {
+    "company_name": "Ashva Wear Tech",
+    "role": "Digital Marketing Intern",
+    "skills": [
+      "Instagram content creation (posting reels, writing captions, reading Insights)",
+      "English writing for posts, captions and messages",
+      "Hindi (optional)",
+      "WhatsApp communication",
+      "Phone call communication",
+      "Lead tracking in Google Sheets",
+      "Meta Ads Manager / Instagram boosts",
+      "Google Ads basics",
+      "SEO basics",
+      "Website building (WordPress)",
+      "Video editing and design for reels (Premiere Pro, CapCut, Canva)",
+      "Interest in healthcare, physiotherapy or sports"
+    ]
+  },
+  "1a2d496c03a3ef89_Ashva_JD_-_Product_Assembly_and_Logistics_Intern.pdf": {
+    "company_name": "Ashva Wearable Technologies",
+    "role": "Product Assembly and Logistics Support Intern",
+    "skills": [
+      "product assembly",
+      "logistics",
+      "small hand tools",
+      "careful handling of components",
+      "basic electronics knowledge",
+      "soldering (SMD) experience",
+      "quality inspection",
+      "supplier coordination",
+      "tracking and record keeping"
+    ]
+  },
+  "1a2d496c03a3ef89_Ashva_JD_-_Social_Media_Content_Creation_Intern.pdf": {
+    "company_name": "Ashva Wearable Technologies",
+    "role": "Social Media Content Creation Intern",
+    "skills": [
+      "video shooting",
+      "video editing (using at least one editing tool)",
+      "storytelling and pacing",
+      "content creation for social media",
+      "scriptwriting",
+      "capturing clean sound and extra footage",
+      "consent handling for on‑camera participants",
+      "travel to field shoots",
+      "organising footage and project files",
+      "interest in physiotherapy"
+    ]
+  },
+  "Ashva_Wearable_Technologies_Pvt._Ltd._JD.txt": {
+    "company_name": "Ashva Wearable Technologies Pvt. Ltd.",
+    "role": "Product Assembly and Logistics Support, Digital Marketing, Social Media Content Creation",
+    "skills": [
+      "assembly",
+      "testing",
+      "logistics",
+      "supplier coordination",
+      "packaging",
+      "Instagram content creation",
+      "Meta Ads",
+      "SEO",
+      "website management",
+      "video shooting",
+      "video editing",
+      "content creation",
+      "communication"
+    ]
   }
 }
